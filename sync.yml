@@ -1,0 +1,28 @@
+name: MT5 to Notion Sync
+
+on:
+  push:
+    paths:
+      - 'Report.xml' # Pipeline triggers automatically when you upload/update this file
+  workflow_dispatch: # Allows manual trigger from the GitHub UI
+
+jobs:
+  sync_trades:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run Journal Script
+        env:
+          NOTION_TOKEN: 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
+          NOTION_DATABASE_ID: 359c176050d480519888ed4326fed8d3
+        run: python journal.py
